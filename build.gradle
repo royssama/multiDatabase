@@ -13,12 +13,12 @@ java {
 
 ext {
     ojdbc8Version = '21.18.0.0'
-    springdocVersion = '3.0.3'
+    springdocVersion = '2.8.6'
 }
 
 dependencies {
-    implementation platform('org.springframework.boot:spring-boot-dependencies:3.2.5')
-    annotationProcessor platform('org.springframework.boot:spring-boot-dependencies:3.2.5')
+    implementation enforcedPlatform('org.springframework.boot:spring-boot-dependencies:3.2.5')
+    annotationProcessor enforcedPlatform('org.springframework.boot:spring-boot-dependencies:3.2.5')
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
