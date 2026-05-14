@@ -13,7 +13,7 @@ java {
 
 ext {
     ojdbc8Version = '21.18.0.0'
-    springdocVersion = '2.8.6'
+    springdocVersion = '2.5.0'
 }
 
 dependencies {

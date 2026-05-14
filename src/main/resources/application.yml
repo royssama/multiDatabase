@@ -5,22 +5,31 @@ spring:
   application:
     name: multiDatabase
   datasource:
-    a:
+    d:
       driver-class-name: oracle.jdbc.OracleDriver
-      url: jdbc:oracle:thin:@//localhost:1521/KFCDEV
-      username: test01
-      password: test01
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+      username: phy182
+      password: admin
       hikari:
-        pool-name: kfc-a-pool
+        pool-name: kfc-d-pool
         maximum-pool-size: 10
         minimum-idle: 2
-    b:
+    r:
       driver-class-name: oracle.jdbc.OracleDriver
-      url: jdbc:oracle:thin:@//localhost:1521/KFCDEV
-      username: test02
-      password: test02
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+      username: phy183
+      password: admin
       hikari:
-        pool-name: kfc-b-pool
+        pool-name: kfc-r-pool
+        maximum-pool-size: 10
+        minimum-idle: 2
+    common:
+      driver-class-name: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+      username: phy183
+      password: admin
+      hikari:
+        pool-name: kfc-common-pool
         maximum-pool-size: 10
         minimum-idle: 2
   jpa:

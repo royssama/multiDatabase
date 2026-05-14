@@ -14,6 +14,6 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("KFC Multi Database API")
                         .version("v1")
-                        .description("Module a and b CRUD examples with separated Oracle data sources."));
+                        .description("kfc.d / kfc.r 패키지 CRUD 예제. 데이터소스 d·r, 테이블 D_KFC_* / R_KFC_*."));
     }
 }
