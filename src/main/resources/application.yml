@@ -1,0 +1,58 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: multiDatabase
+  datasource:
+    d:
+      driver-class-name: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+      username: phy182
+      password: admin
+      hikari:
+        pool-name: kfc-d-pool
+        maximum-pool-size: 10
+        minimum-idle: 2
+    r:
+      driver-class-name: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+      username: phy183
+      password: admin
+      hikari:
+        pool-name: kfc-r-pool
+        maximum-pool-size: 10
+        minimum-idle: 2
+    common:
+      driver-class-name: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+      username: phy183
+      password: admin
+      hikari:
+        pool-name: kfc-common-pool
+        maximum-pool-size: 10
+        minimum-idle: 2
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+        format_sql: true
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:changeit}
+    algorithm: PBEWITHHMACSHA512ANDAES_256
+    iv-generator-classname: org.jasypt.iv.RandomIvGenerator
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
