@@ -25,18 +25,38 @@ src/main/java/com/sample/test
 └── kfc
     ├── KfcApplication.java
     ├── a
-    │   ├── jpa
-    │   └── mybatis
+    │   └── tr
+    │       └── tra
+    │           ├── api
+    │           ├── domain
+    │           ├── dto
+    │           ├── mapper
+    │           ├── repository
+    │           └── service
     └── b
-        ├── jpa
-        └── mybatis
+        └── tr
+            └── trb
+                ├── api
+                ├── domain
+                ├── dto
+                ├── mapper
+                ├── repository
+                └── service
 
 src/main/resources
 ├── application.yml
 └── mapper
-    ├── a/AKfcOrderMapper.xml
-    └── b/BKfcOrderMapper.xml
+    ├── a/tr/tra/ATraOrderMapper.xml
+    └── b/tr/trb/BTrbOrderMapper.xml
 ```
+
+업무 패키지는 `모듈명.2레벨.3레벨` 형태로 구성합니다.
+
+- a 모듈 예: `com.sample.test.kfc.a.tr.tra`
+- b 모듈 예: `com.sample.test.kfc.b.tr.trb`
+
+각 업무 패키지 하위에는 `api`, `domain`, `dto`, `mapper`, `repository`, `service`를 둡니다.
+JPA와 MyBatis를 별도 최상위 폴더로 나누지 않고, 하나의 업무 패키지 안에서 같이 사용합니다.
 
 ## 데이터소스 분리
 
@@ -68,12 +88,30 @@ spring:
 
 | 모듈 | 기술 | 경로 |
 | --- | --- | --- |
-| a | JPA | `/api/a/jpa/menus` |
-| a | MyBatis | `/api/a/mybatis/orders` |
-| b | JPA | `/api/b/jpa/menus` |
-| b | MyBatis | `/api/b/mybatis/orders` |
+| a | JPA | `/api/a/tr/tra/jpa/menus` |
+| a | MyBatis | `/api/a/tr/tra/mybatis/orders` |
+| b | JPA | `/api/b/tr/trb/jpa/menus` |
+| b | MyBatis | `/api/b/tr/trb/mybatis/orders` |
 
 Swagger UI는 `/swagger-ui.html`에서 확인할 수 있습니다.
+
+## MapperScan 방식
+
+`ADatabaseConfig`, `BDatabaseConfig`는 `com.sample.test.kfc.a`, `com.sample.test.kfc.b`
+모듈 전체를 스캔합니다.
+
+```java
+@MapperScan(
+    basePackages = "com.sample.test.kfc.a",
+    annotationClass = Mapper.class,
+    sqlSessionFactoryRef = "aSqlSessionFactory",
+    sqlSessionTemplateRef = "aSqlSessionTemplate"
+)
+```
+
+따라서 `a.tr.tra.mapper`, `a.xx.xxx.mapper` 같은 업무 패키지가 추가되어도
+설정 파일에 mapper 패키지를 매번 추가할 필요가 없습니다.
+단, MyBatis mapper 인터페이스에는 `@Mapper`를 붙여야 합니다.
 
 ## 예제 테이블
 
